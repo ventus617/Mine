@@ -64,6 +64,11 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.Tally" />
         <activity
+            android:name=".app.tally.module.day.DayRecordsActivity"
+            android:label="@string/tally_toolbar_title_day_records"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Tally" />
+        <activity
             android:name=".app.tally.module.setting.SettingActivity"
             android:label="@string/tally_toolbar_title_setting"
             android:screenOrientation="portrait"

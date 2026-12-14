@@ -16,6 +16,7 @@ import android.util.Pair;
 import com.coderpage.mine.app.tally.eventbus.EventRecordAdd;
 import com.coderpage.mine.app.tally.eventbus.EventRecordDelete;
 import com.coderpage.mine.app.tally.eventbus.EventRecordUpdate;
+import com.coderpage.mine.app.tally.module.day.DayRecordsActivity;
 import com.coderpage.mine.app.tally.module.edit.RecordEditActivity;
 import com.coderpage.mine.app.tally.module.home.model.HomeDisplayData;
 import com.coderpage.mine.app.tally.module.home.model.HomeMonthModel;
@@ -78,6 +79,11 @@ public class HomeViewModel extends AndroidViewModel implements LifecycleObserver
     /** 添加新纪录点击 */
     public void onAddNewRecordClick(Activity activity) {
         RecordEditActivity.openAsAddNewExpense(activity);
+    }
+
+    /** 今日账单汇总点击，打开当日账单明细 */
+    public void onTodayInfoClick(Activity activity) {
+        DayRecordsActivity.open(activity, System.currentTimeMillis());
     }
 
     /** 底部菜单按钮点击 */

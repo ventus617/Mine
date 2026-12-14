@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data class=".app.tally.module.day.DayRecordsActivityBinding">
+
+        <import type="android.view.View" />
+
+        <import type="com.coderpage.mine.common.Font" />
+
+        <variable
+            name="activity"
+            type="android.app.Activity" />
+
+        <variable
+            name="vm"
+            type="com.coderpage.mine.app.tally.module.day.DayRecordsViewModel" />
+    </data>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical">
+
+        <include layout="@layout/toolbar" />
+
+        <!-- 日期切换 -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:paddingStart="@dimen/padding_normal"
+            android:paddingEnd="@dimen/padding_normal">
+
+            <android.support.v7.widget.AppCompatImageButton
+                android:id="@+id/btnPreviousDay"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_clickable_view_40dp"
+                android:contentDescription="@string/tally_day_previous"
+                android:onClick="@{() -> vm.onPreviousDayClick()}"
+                android:padding="8dp"
+                android:src="@drawable/ic_back"
+                android:tint="@color/colorAction" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_centerInParent="true"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:gravity="center"
+                android:onClick="@{() -> vm.onSelectDateClick(activity)}"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/spacing_large"
+                android:paddingEnd="@dimen/spacing_large">
+
+                <TextView
+                    android:id="@+id/tvDateTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{vm.dateText}"
+                    android:textColor="@color/appTextColorPrimary"
+                    android:textSize="@dimen/app_text_size_large"
+                    android:textStyle="bold"
+                    tools:text="今天" />
+
+                <TextView
+                    android:id="@+id/tvDateDescription"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@{vm.dateDescription}"
+                    android:textColor="@color/appTextColorThird"
+                    android:textSize="@dimen/app_text_size_small"
+                    tools:text="2026年12月14日 星期一" />
+            </LinearLayout>
+
+            <android.support.v7.widget.AppCompatImageButton
+                android:id="@+id/btnNextDay"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_clickable_view_40dp"
+                android:contentDescription="@string/tally_day_next"
+                android:enabled="@{vm.canGoNext}"
+                android:onClick="@{() -> vm.onNextDayClick()}"
+                android:padding="8dp"
+                android:rotation="180"
+                android:src="@drawable/ic_back"
+                android:tint="@color/colorAction" />
+        </RelativeLayout>
+
+        <!-- 当日汇总 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/padding_normal"
+            android:layout_marginEnd="@dimen/padding_normal"
+            android:background="@drawable/bg_common_card_white"
+            android:orientation="vertical"
+            android:padding="@dimen/padding_normal">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tally_checkbox_expense"
+                        android:textColor="@color/appTextColorThird"
+                        android:textSize="@dimen/app_text_size_small" />
+
+                    <TextView
+                        android:id="@+id/tvExpenseAmount"
+                        textTypeFace="@{Font.QUICKSAND_BOLD}"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_micro"
+                        android:text="@{vm.expenseText}"
+                        android:textColor="@color/expenseColor"
+                        android:textSize="24sp"
+                        tools:text="¥128.00" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="@dimen/padding_normal"
+                    android:layout_marginEnd="@dimen/padding_normal"
+                    android:background="@color/divider" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tally_checkbox_income"
+                        android:textColor="@color/appTextColorThird"
+                        android:textSize="@dimen/app_text_size_small" />
+
+                    <TextView
+                        android:id="@+id/tvIncomeAmount"
+                        textTypeFace="@{Font.QUICKSAND_MEDIUM}"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_micro"
+                        android:text="@{vm.incomeText}"
+                        android:textColor="@color/incomeColor"
+                        android:textSize="20sp"
+                        tools:text="¥20.00" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvRecordCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_normal"
+                android:text="@{vm.recordCountText}"
+                android:textColor="@color/appTextColorThird"
+                android:textSize="@dimen/app_text_size_small"
+                tools:text="共 3 笔记录" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="@dimen/spacing_micro"
+                android:paddingBottom="@dimen/spacing_large" />
+
+            <TextView
+                android:id="@+id/tvEmpty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/tally_day_empty_tip"
+                android:textColor="@color/appTextColorThird"
+                android:textSize="@dimen/app_text_size_medium"
+                android:visibility="@{vm.empty ? View.VISIBLE : View.GONE}"
+                tools:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</layout>

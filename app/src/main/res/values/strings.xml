@@ -30,6 +30,7 @@
 
     <string name="date_format_y_m_d_hh_mm">yyyy年MM月dd日 HH:mm</string>
     <string name="date_format_y_m_d">yyyy年MM月dd日</string>
+    <string name="date_format_y_m_d_week">yyyy年M月d日 EEEE</string>
     <string name="date_format_m_d">MM月dd日</string>
     <string name="date_format_y_m">yyyy年MM月</string>
     <string name="date_format_y">yyyy年</string>
@@ -54,6 +55,7 @@
     <string name="tally_toolbar_title_about">关于</string>
     <string name="tally_toolbar_title_chart">账单详情</string>
     <string name="tally_toolbar_title_records">账单记录</string>
+    <string name="tally_toolbar_title_day_records">日账单</string>
     <string name="tally_toolbar_title_setting">设置</string>
     <string name="tally_toolbar_title_detail">详情</string>
     <string name="tally_toolbar_title_debug">DEBUG</string>
@@ -67,6 +69,7 @@
     <string name="tally_module_home_non_budget_place_holder">未设置预算</string>
     <string name="tally_module_home_recent3day_tip">今日支出 %s&#160;&#160;&#160;收入 %s</string>
     <string name="tally_module_home_check_chart">查看图表分析</string>
+    <string name="tally_module_home_check_day_records">查看明细</string>
 
     <!-- tally chart activity -->
 
@@ -83,6 +86,11 @@
     <string name="tally_bill_of_month_format" formatted="false">%s年%s月账单</string>
     <string name="tally_expense_data_format" formatted="false">共%s笔支出，%s</string>
     <string name="tally_income_data_format" formatted="false">共%s笔收入，%s</string>
+    <string name="tally_day_record_count_format" formatted="false">共 %d 笔记录</string>
+    <string name="tally_day_empty_tip">这一天还没有账单</string>
+    <string name="tally_day_previous">前一天</string>
+    <string name="tally_day_next">后一天</string>
+    <string name="tally_day_detail_tip">点击查看明细</string>
 
     <!-- setting activity -->
     <string name="backup_time">备份时间</string>

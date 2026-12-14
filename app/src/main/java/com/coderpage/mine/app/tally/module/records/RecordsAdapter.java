@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import com.coderpage.mine.MineApp;
 import com.coderpage.mine.R;
 import com.coderpage.mine.app.tally.persistence.model.Record;
+import com.coderpage.mine.app.tally.utils.TimeUtils;
 import com.coderpage.mine.tally.module.records.RecordDateTitleItemBinding;
 import com.coderpage.mine.tally.module.records.RecordItemBinding;
 
@@ -31,13 +32,20 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private Activity mActivity;
     private LayoutInflater mInflater;
     private RecordItemViewModel mViewModel;
+    /** 是否只显示时分。日账单页的日期已经显示在页面上 */
+    private boolean mDisplayTimeOnly;
 
     private List<Object> mDataList = new ArrayList<>();
 
     public RecordsAdapter(Activity activity) {
+        this(activity, false);
+    }
+
+    public RecordsAdapter(Activity activity, boolean displayTimeOnly) {
         mActivity = activity;
         mInflater = LayoutInflater.from(activity);
         mViewModel = new RecordItemViewModel(MineApp.getAppContext());
+        mDisplayTimeOnly = displayTimeOnly;
     }
 
     public void setDataList(List<? extends Object> list) {
@@ -94,6 +102,9 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             mBinding.setData(record);
             mBinding.setVm(mViewModel);
             mBinding.executePendingBindings();
+            if (mDisplayTimeOnly) {
+                mBinding.tvTime.setText(TimeUtils.getHourMinuteDisplay(record.getTime()));
+            }
         }
     }
 

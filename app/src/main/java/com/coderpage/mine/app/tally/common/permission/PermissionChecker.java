@@ -14,6 +14,7 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.location.LocationManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Environment;
 import android.provider.CallLog;
 import android.provider.ContactsContract;
@@ -278,6 +279,11 @@ public class PermissionChecker {
      */
     @SuppressLint("HardwareIds")
     private static boolean checkReadPhoneState(Activity activity) throws SecurityException {
+        // Android 10 起，普通应用无法再通过 IMEI 判断是否已授权。
+        // 此时直接信任 ContextCompat.checkSelfPermission 的检查结果。
+        if (Build.VERSION.SDK_INT >= 29) {
+            return true;
+        }
         TelephonyManager service = (TelephonyManager) activity.getSystemService
                 (TELEPHONY_SERVICE);
         return !TextUtils.isEmpty(service.getDeviceId());

@@ -27,4 +27,15 @@
         app:layout_constraintTop_toBottomOf="@id/tvDate"
         tools:text="支出 ￥100，收入 ￥0" />
 
+    <TextView
+        android:id="@+id/tvTip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/tally_day_detail_tip"
+        android:textColor="@color/colorAccent"
+        android:textSize="10sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvData" />
+
 </android.support.constraint.ConstraintLayout>

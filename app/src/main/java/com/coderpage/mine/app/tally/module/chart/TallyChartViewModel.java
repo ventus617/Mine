@@ -31,6 +31,7 @@ import com.coderpage.mine.app.tally.module.chart.data.Month;
 import com.coderpage.mine.app.tally.module.chart.data.MonthlyData;
 import com.coderpage.mine.app.tally.module.chart.data.MonthlyDataList;
 import com.coderpage.mine.app.tally.module.chart.data.MonthlyEntryData;
+import com.coderpage.mine.app.tally.module.day.DayRecordsActivity;
 import com.coderpage.mine.app.tally.module.records.RecordQuery;
 import com.coderpage.mine.app.tally.module.records.RecordsActivity;
 import com.coderpage.mine.app.tally.ui.widget.MonthSelectDialog;
@@ -170,14 +171,7 @@ public class TallyChartViewModel extends BaseViewModel implements LifecycleObser
 
     /** 月账单 每日数据 点击 */
     void onDailyMarkerViewClick(Activity activity, DailyData dailyData) {
-        Pair<Long, Long> dayTimeRange = DateUtils.dayDateRange(
-                dailyData.getYear(), dailyData.getMonth(), dailyData.getDayOfMonth());
-        RecordQuery query = new RecordQuery.Builder()
-                .setType(mDisplayExpenseChart.get() ? RecordQuery.TYPE_EXPENSE : RecordQuery.TYPE_INCOME)
-                .setStartTime(dayTimeRange.first)
-                .setEndTime(dayTimeRange.second)
-                .build();
-        RecordsActivity.open(activity, query);
+        DayRecordsActivity.open(activity, dailyData.getYear(), dailyData.getMonth(), dailyData.getDayOfMonth());
     }
 
     /** 年账单 每月数据 点击 */

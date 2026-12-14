@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<layout>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data class=".tally.module.home.TodayExpenseItemBinding">
 
@@ -26,20 +26,48 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/recycler_item_divider">
+        android:layout_marginTop="@dimen/recycler_item_divider"
+        android:clickable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:onClick="@{() -> vm.onTodayInfoClick(activity)}">
 
-        <TextView
-            textTypeFace="@{Font.QUICKSAND_BOLD}"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/padding_normal"
-            android:gravity="start|center"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/padding_normal"
             android:paddingTop="@dimen/padding_normal"
             android:paddingBottom="@dimen/padding_micro"
-            android:text="@{@string/tally_module_home_recent3day_tip(data.displayExpenseAmount, data.displayIncomeAmount)}"
-            android:textColor="@color/appTextColorPrimary"
-            android:textSize="@dimen/app_text_size_medium"
-            tools:text="@string/tally_module_home_recent3day_tip" />
+            android:paddingEnd="@dimen/padding_normal">
+
+            <TextView
+                textTypeFace="@{Font.QUICKSAND_BOLD}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="start|center_vertical"
+                android:text="@{@string/tally_module_home_recent3day_tip(data.displayExpenseAmount, data.displayIncomeAmount)}"
+                android:textColor="@color/appTextColorPrimary"
+                android:textSize="@dimen/app_text_size_medium"
+                tools:text="@string/tally_module_home_recent3day_tip" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_normal"
+                android:text="@string/tally_module_home_check_day_records"
+                android:textColor="@color/colorAccent"
+                android:textSize="@dimen/app_text_size_small"
+                android:textStyle="bold" />
+
+            <android.support.v7.widget.AppCompatImageView
+                android:layout_width="12dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="2dp"
+                android:tint="@color/colorAccent"
+                app:srcCompat="@drawable/ic_icon_arrow_right_gray" />
+        </LinearLayout>
 
     </FrameLayout>
 </layout>

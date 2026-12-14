@@ -19,6 +19,7 @@ public class TimeUtils {
     private static SimpleDateFormat mHourMinFormat = null;
     private static SimpleDateFormat mYearMonthDayFormat = null;
     private static SimpleDateFormat mMonthDayFormat = null;
+    private static SimpleDateFormat mHourMinuteOnlyFormat = null;
 
     public synchronized static String getRecordDisplayDate(long timeMillis) {
         if (mHourMinFormat == null) {
@@ -49,6 +50,21 @@ public class TimeUtils {
         }
 
         return mHourMinFormat.format(calendar.getTime());
+    }
+
+    /**
+     * 格式化只包含时分的时间，例如 10:30
+     *
+     * @param timeMillis unix 时间戳（单位：毫秒）
+     * @return 时分
+     */
+    public synchronized static String getHourMinuteDisplay(long timeMillis) {
+        if (mHourMinuteOnlyFormat == null) {
+            mHourMinuteOnlyFormat = new SimpleDateFormat("HH:mm", Locale.getDefault());
+        }
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(timeMillis);
+        return mHourMinuteOnlyFormat.format(calendar.getTime());
     }
 
     /**
